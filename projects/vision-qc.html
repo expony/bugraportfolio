@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vision-QC: Mercimek hatları için yapay zeka destekli optik kalite kontrol simülasyonu.">
+  <title>Vision-QC | Yakup Buğrahan KAN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="../index.html" aria-label="Ana sayfa">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>Yakup Buğrahan KAN</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html">Ana Sayfa</a>
+        <a href="../projects.html" class="active">Projelerim</a>
+        <a href="https://github.com/expony/vision-qc" target="_blank" rel="noopener noreferrer" class="nav-chip">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="project-hero container">
+      <a href="../projects.html" class="back-link">&larr; Projelere dön</a>
+      <p class="eyebrow">Görüntü İşleme / PoC</p>
+      <h1>Vision-QC: Optik Kalite Kontrol Sistemi</h1>
+      <p class="project-lead">
+        Kırmızı ve yeşil mercimek işleme hatları için geliştirilmiş, yapay zeka destekli optik kalite kontrol
+        simülasyonu. Endüstriyel color sorter mantığını görüntü işleme ile birleştirerek kusurlu taneleri
+        gerçek zamanlı tespit eder.
+      </p>
+      <div class="project-meta">
+        <div class="meta-item"><span class="meta-label">Tür</span><strong>Kavram Kanıtı (PoC)</strong></div>
+        <div class="meta-item"><span class="meta-label">Odak</span><strong>Computer Vision + AI</strong></div>
+        <div class="meta-item"><span class="meta-label">Arayüz</span><strong>Streamlit Dashboard</strong></div>
+        <div class="meta-item"><span class="meta-label">Kaynak</span><strong><a href="https://github.com/expony/vision-qc" target="_blank" rel="noopener noreferrer">GitHub Repo</a></strong></div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="detail-grid">
+        <div class="detail-main">
+          <div class="panel">
+            <h2>Projenin Amacı</h2>
+            <p>
+              Bu projenin amacı, bakliyat işleme hatlarında kullanılan optik ayırma (color sorter) makinelerinin
+              temel karar mekanizmasını yazılım tarafında simüle etmektir. Sistem; mercimek tanelerini kameradan
+              alınan görüntü üzerinden tek tek analiz eder, kusurlu olanları ayırır ve sonuçları operatörün
+              anlayabileceği bir dashboard ile raporlar.
+            </p>
+            <p>
+              Hedef; manuel kontrolün yavaş ve öznel yapısını, ölçülebilir ve tekrarlanabilir bir görüntü işleme
+              akışına dönüştürmektir. Bu PoC, endüstriyel bir hattın yazılım zekasını prototipleme yaklaşımı sunar.
+            </p>
+          </div>
+
+          <div class="panel">
+            <h2>Ne Yapar?</h2>
+            <ul class="feature-list">
+              <li><strong>Tane tespiti:</strong> Watershed segmentasyonu ile birbirine değen mercimekleri ayırır.</li>
+              <li><strong>Renk analizi:</strong> CIE-Lab ΔE hesabıyla renk sapması ve leke tespiti yapar.</li>
+              <li><strong>Form analizi:</strong> Dairesellik ve bütünlük ölçüleriyle kırık/ezilmiş taneleri bulur.</li>
+              <li><strong>Karışım tespiti:</strong> HSV + Lab a* profiliyle ürün dışı tane veya yabancı maddeyi ayırır.</li>
+              <li><strong>PLC simülasyonu:</strong> Kusurlu tane için sanal valf kanalı ve üfleme süresi üretir.</li>
+              <li><strong>Raporlama:</strong> Sonuçları tablo, grafik, CSV ve Excel formatında dışa aktarır.</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h2>Sol Panel Ayarları Ne İşe Yarar?</h2>
+            <p>Uygulama ekran görüntülerinin sol tarafında yer alan ayarlar, tespit hassasiyetini ve simülasyon davranışını kontrol eder. Bu parametreler, gerçek bir hatta kamera/ürün koşuluna göre kalibrasyon mantığını gösterir.</p>
+            <div class="settings-list">
+              <div class="setting-item">
+                <h3>Ürün Profili</h3>
+                <p><strong>Ne yapar:</strong> Analizin kırmızı veya yeşil mercimek referansına göre yapılmasını sağlar.</p>
+                <p><strong>Etkisi:</strong> Seçilen profile göre beklenen renk aralığı ve sınıflandırma kararları değişir; yanlış profil seçimi normal tanelerin yabancı/karışım gibi işaretlenmesine neden olabilir.</p>
+              </div>
+              <div class="setting-item">
+                <h3>Zemin Tipi</h3>
+                <p><strong>Ne yapar:</strong> Arka planın açık, koyu veya otomatik algılanacağını belirler.</p>
+                <p><strong>Etkisi:</strong> Segmentasyon maskesi zemin/parlaklık koşuluna uyarlanır. Doğru zemin seçimi tane sınırlarının daha temiz ayrılmasını sağlar; yanlış seçimde arka plan gürültüsü veya kaçan taneler görülebilir.</p>
+              </div>
+              <div class="setting-item">
+                <h3>Renk Sapma Eşiği (ΔE)</h3>
+                <p><strong>Ne yapar:</strong> Bir tanenin referans renkten ne kadar sapınca “Lekeli / Renk Bozuk” sayılacağını belirler.</p>
+                <p><strong>Azaltınca:</strong> Sistem daha hassaslaşır, küçük renk farklarını da yakalar; ancak sağlam taneler hatalı şekilde kusurlu işaretlenebilir.</p>
+                <p><strong>Artırınca:</strong> Sistem daha toleranslı olur, hafif renk farklarını kabul eder; ancak belli belirsiz lekeli taneler kaçabilir.</p>
+              </div>
+              <div class="setting-item">
+                <h3>Min. Dairesellik (Kırık Eşiği)</h3>
+                <p><strong>Ne yapar:</strong> Tane şeklinin ne kadar dairesel olması gerektiğini belirler; dairesellik bu değerin altına düşerse tane “Kırık / Ezilmiş” adayına girer.</p>
+                <p><strong>Azaltınca:</strong> Daha az tane kırık sayılır; sadece belirgin biçim bozuklukları yakalanır.</p>
+                <p><strong>Artırınca:</strong> Şekil kontrolü sıkılaşır; hafif kırık/ezik taneler daha kolay yakalanır, ama düzgün olmayan sağlam taneler de kırık işaretlenebilir.</p>
+              </div>
+              <div class="setting-item">
+                <h3>Maks. Leke Oranı</h3>
+                <p><strong>Ne yapar:</strong> Tane yüzeyindeki karanlık/leke piksellerinin kabul edilebilir oranını sınırlar.</p>
+                <p><strong>Azaltınca:</strong> Küçük lekeler bile kusur sayılır; kalite filtresi sertleşir.</p>
+                <p><strong>Artırınca:</strong> Daha fazla leke tolerans edilir; küçük yüzey lekeleri kaçabilir ama yanlış alarm azalabilir.</p>
+              </div>
+              <div class="setting-item">
+                <h3>Min. Tane Alanı (px)</h3>
+                <p><strong>Ne yapar:</strong> Çok küçük nesnelerin tane olarak değerlendirilmesini engelleyen alan filtresidir.</p>
+                <p><strong>Azaltınca:</strong> Küçük kırık parçalar veya küçük nesneler de tespit edilir; buna karşılık gürültü/toz yanlış tespitlere dönüşebilir.</p>
+                <p><strong>Artırınca:</strong> Küçük gürültüler elenir; ancak çok küçük kırık parçalar gözden kaçabilir.</p>
+              </div>
+              <div class="setting-item">
+                <h3>Hava Valfi Kanal Sayısı</h3>
+                <p><strong>Ne yapar:</strong> Color Sorter simülasyonundaki sanal ejektör/valf kanal sayısını belirler.</p>
+                <p><strong>Azaltınca:</strong> Daha az kanal olur; konum ayrımı daha kaba temsil edilir.</p>
+                <p><strong>Artırınca:</strong> Daha fazla kanal olur; kusurlu tanenin konumu daha ince aralıklarla valf kanalına eşlenir, simülasyon daha detaylı görünür.</p>
+              </div>
+              <div class="setting-item">
+                <h3>Valf Kanallarını Göster</h3>
+                <p><strong>Ne yapar:</strong> Görüntü üzerinde sanal valf kanal çizgilerini açıp kapatır.</p>
+                <p><strong>Etkisi:</strong> Analiz kararını değiştirmez; görsel inceleme ve sunum sırasında kanal eşlemesini anlamayı kolaylaştırır.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Görüntü İşleme Akışı</h2>
+            <div class="pipeline">
+              <div class="pipeline-step"><span>1</span><p>Görüntü / video karesi alınır</p></div>
+              <div class="pipeline-step"><span>2</span><p>Blur, eşikleme ve maske oluşturulur</p></div>
+              <div class="pipeline-step"><span>3</span><p>Watershed ile taneler ayrıştırılır</p></div>
+              <div class="pipeline-step"><span>4</span><p>Renk, leke, form ve alan özellikleri çıkarılır</p></div>
+              <div class="pipeline-step"><span>5</span><p>Tane sınıflandırılır ve valf atanır</p></div>
+              <div class="pipeline-step"><span>6</span><p>Dashboard ve Excel raporu üretilir</p></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="detail-side">
+          <div class="panel">
+            <h3>Kullanılan Teknolojiler</h3>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">OpenCV</span>
+              <span class="tag">NumPy</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">openpyxl</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Sınıflandırma</h3>
+            <div class="legend-list">
+              <div class="legend-item"><span class="swatch ok"></span><div><strong>OK</strong><small>Sağlam tane</small></div></div>
+              <div class="legend-item"><span class="swatch broken"></span><div><strong>Kırık / Ezilmiş</strong><small>Form bozukluğu</small></div></div>
+              <div class="legend-item"><span class="swatch spotted"></span><div><strong>Lekeli / Renk Bozuk</strong><small>ΔE veya leke oranı</small></div></div>
+              <div class="legend-item"><span class="swatch foreign"></span><div><strong>Yabancı / Karışım</strong><small>Profil dışı renk</small></div></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Öne Çıkanlar</h3>
+            <ul class="compact-list">
+              <li>Gerçek zamanlı kare işleme</li>
+              <li>8-32 sanal valf kanalı simülasyonu</li>
+              <li>Fotoğraf / video / demo girişi</li>
+              <li>Excel ve CSV rapor çıktısı</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Uygulama Ekranları</p>
+          <h2>Görseller ve Açıklamalar</h2>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-full="../assets/projects/vision-qc/kirmizi-mercimek-tespit.png" data-caption="Kırmızı Mercimek Tespiti — Sistem, kırmızı mercimek tanelerini tek tek segmentasyonla ayırır; her taneyi OK, kırık/ezilmiş, lekeli veya yabancı sınıfına göre etiketler.">
+            <img src="../assets/projects/vision-qc/kirmizi-mercimek-tespit.png" alt="Kırmızı mercimek tespit ekranı" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption>
+            <strong>Kırmızı Mercimek Tespiti.</strong> Sistem, kırmızı mercimek tanelerini tek tek segmentasyonla ayırır; her taneyi OK, kırık/ezilmiş, lekeli veya yabancı sınıfına göre etiketler. Bounding box ve valf kanalı bilgisi, kararın görsel olarak doğrulanmasını sağlar.
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-full="../assets/projects/vision-qc/yesil-mercimek-tespit.png" data-caption="Yeşil Mercimek Tespiti — Aynı görüntü işleme hattı yeşil mercimek profiline uyarlanır; HSV ve CIE-Lab a* ile renk sapmaları ve form bozuklukları ayrıştırılır.">
+            <img src="../assets/projects/vision-qc/yesil-mercimek-tespit.png" alt="Yeşil mercimek tespit ekranı" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption>
+            <strong>Yeşil Mercimek Tespiti.</strong> Aynı görüntü işleme hattı yeşil mercimek profiline uyarlanır. HSV ve CIE-Lab a* kanalına göre renk profili çıkarılır; yeşil partideki renk sapmaları, yabancı taneler ve form bozuklukları ayrıştırılır.
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-full="../assets/projects/vision-qc/mercimek-verileri.png" data-caption="Analiz Verileri Paneli — Toplam tane, OK/kusurlu sayısı, saflık oranı ve işlem süresi gibi KPI'lar anlık gösterilir.">
+            <img src="../assets/projects/vision-qc/mercimek-verileri.png" alt="Mercimek analiz verileri paneli" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption>
+            <strong>Analiz Verileri Paneli.</strong> Dashboard, toplam tane, OK/kusurlu sayısı, saflık oranı ve işlem süresi gibi KPI'ları anlık gösterir. Sınıf dağılımı grafiği sayesinde operatör partinin kalite durumunu tek bakışta değerlendirebilir.
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-full="../assets/projects/vision-qc/video-kare-kare-tespit.png" data-caption="Kare Kare Video Analizi — Her kare ayrı analiz edilir; tespitler kare numarası, zaman damgası, valf kanalı, güven skoru ve kusur açıklamasıyla tabloya yazılır.">
+            <img src="../assets/projects/vision-qc/video-kare-kare-tespit.png" alt="Video üzerinden kare kare tespit verileri" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption>
+            <strong>Kare Kare Video Analizi.</strong> Video modunda her kare ayrı analiz edilir. Tespitler kare numarası, zaman damgası, valf kanalı, güven skoru ve kusur açıklamasıyla tabloya yazılır; böylece konveyör akışındaki kalite değişimi izlenebilir.
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-full="../assets/projects/vision-qc/veri-kayit-olanagi.png" data-caption="Veri Kayıt ve Raporlama — Analiz sonucu Excel ve CSV olarak dışa aktarılabilir; kayıtlar reports/ altına otomatik alınır.">
+            <img src="../assets/projects/vision-qc/veri-kayit-olanagi.png" alt="Elde edilen verilerin kayıt olanağı" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption>
+            <strong>Veri Kayıt ve Raporlama.</strong> Analiz sonucu Excel (.xlsx) ve CSV olarak dışa aktarılabilir. Kayıtlar `reports/` altına otomatik alınır; bu sayede vardiya raporları, kalite takibi ve geriye dönük inceleme mümkün olur.
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-full="../assets/projects/vision-qc/karisik.jpeg" data-caption="Karışık Numune Örneği — Farklı tane tiplerinin bir arada olduğu numunede yabancı/karışım taneler renk profili dışına çıkarak ayrılır.">
+            <img src="../assets/projects/vision-qc/karisik.jpeg" alt="Karışık mercimek örneğinde tespit sonucu" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption>
+            <strong>Karışık Numune Örneği.</strong> Farklı tane tiplerinin bir arada olduğu numunede sistem; yabancı/karışım taneleri renk profili dışına çıkarak ayırır. Bu, gerçek hatta karışma problemlerinin erken tespiti için önemlidir.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Demo</p>
+          <h2>Videolar</h2>
+        </div>
+      </div>
+      <div class="video-grid">
+        <figure class="video-card video-card-wide">
+          <video controls preload="metadata" playsinline>
+            <source src="../assets/projects/vision-qc/mercimek-demo-video.mp4" type="video/mp4">
+            Tarayıcınız video etiketini desteklemiyor.
+          </video>
+          <figcaption>
+            <strong>Ana Demo Videosu.</strong> Vision-QC'nin çalışma akışını gösteren ekran kaydı: görüntü kaynağı seçimi, tespit edilen tanelerin sınıflandırılması, KPI/PLC log çıktıları ve raporlama adımları uçtan uca izlenir.
+          </figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="panel repo-panel">
+        <div>
+          <p class="eyebrow">Kaynak Kod</p>
+          <h2>Projeyi GitHub'da İncele</h2>
+          <p>Kurulum adımları, kaynak kodu ve teknik detaylar için GitHub reposuna göz atabilirsin.</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/expony/vision-qc" target="_blank" rel="noopener noreferrer">github.com/expony/vision-qc</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Yakup Buğrahan KAN. GitHub Pages üzerinde yayınlanır.</p>
+      <div class="footer-links">
+        <a href="../projects.html">Projelerim</a>
+        <a href="https://github.com/expony" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Kapat">&times;</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

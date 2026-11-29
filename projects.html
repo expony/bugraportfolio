@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Yakup Buğrahan KAN'ın yazılım, görüntü işleme ve yapay zeka projeleri.">
+  <title>Projelerim | Yakup Buğrahan KAN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="index.html" aria-label="Ana sayfa">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>Yakup Buğrahan KAN</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="projects.html" class="active">Projelerim</a>
+        <a href="https://github.com/expony" target="_blank" rel="noopener noreferrer" class="nav-chip">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero container">
+      <p class="eyebrow">Portföy</p>
+      <h1>Projelerim</h1>
+      <p class="page-lead">
+        Geliştirdiğim projeleri; amaçları, kullandığım teknolojiler, görseller ve videolarla birlikte burada paylaşıyorum.
+      </p>
+    </section>
+
+    <section class="section container">
+      <div class="projects-grid">
+        <article class="project-card">
+          <a class="project-media" href="projects/vision-qc.html">
+            <img src="assets/projects/vision-qc/turuncu.jpeg" alt="Vision-QC proje önizlemesi" loading="lazy">
+            <div class="media-badge">Vision AI</div>
+          </a>
+          <div class="project-body">
+            <p class="project-type">Görüntü İşleme / PoC</p>
+            <h2><a href="projects/vision-qc.html">Vision-QC: Optik Kalite Kontrol Sistemi</a></h2>
+            <p>
+              Mercimek hatlarında kusurlu taneleri tespit eden, Watershed segmentasyonu ve CIE-Lab renk analizi
+              kullanan gerçek zamanlı optik kalite kontrol simülasyonu.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">OpenCV</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">CIE-Lab</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="projects/vision-qc.html">Detayları Gör</a>
+              <a class="btn btn-ghost" href="https://github.com/expony/vision-qc" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a class="project-media" href="projects/ppe-tespit.html">
+            <img src="assets/projects/ppe-tespit/ppe-video-tespit.png" alt="PPE Tespit Sistemi proje önizlemesi" loading="lazy">
+            <div class="media-badge">İş Güvenliği</div>
+          </a>
+          <div class="project-body">
+            <p class="project-type">Computer Vision / Denetim</p>
+            <h2><a href="projects/ppe-tespit.html">PPE Tespit Sistemi: Baret, Maske ve Yelek Denetimi</a></h2>
+            <p>
+              Kamera görüntüsünde kişileri tespit edip baret, maske ve yelek kullanımını kontrol eden; ihlalleri
+              kanıt görseli, süre bilgisi ve Excel raporuyla kaydeden CPU tabanlı denetim yardımcısı.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">YOLOv8</span>
+              <span class="tag">OpenCV</span>
+              <span class="tag">Streamlit</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="projects/ppe-tespit.html">Detayları Gör</a>
+              <a class="btn btn-ghost" href="https://github.com/expony/ppe-tespit-sistemi" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Yakup Buğrahan KAN. GitHub Pages üzerinde yayınlanır.</p>
+      <div class="footer-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="https://github.com/expony" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

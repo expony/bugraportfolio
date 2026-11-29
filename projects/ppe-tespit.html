@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PPE Tespit Sistemi: Baret, maske ve yelek ihlallerini tespit eden bilgisayarlı görü tabanlı denetim sistemi.">
+  <title>PPE Tespit Sistemi | Yakup Buğrahan KAN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="../index.html" aria-label="Ana sayfa">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>Yakup Buğrahan KAN</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html">Ana Sayfa</a>
+        <a href="../projects.html" class="active">Projelerim</a>
+        <a href="https://github.com/expony/ppe-tespit-sistemi" target="_blank" rel="noopener noreferrer" class="nav-chip">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="project-hero container">
+      <a href="../projects.html" class="back-link">&larr; Projelere dön</a>
+      <p class="eyebrow">Computer Vision / İş Güvenliği</p>
+      <h1>PPE Tespit Sistemi: Baret, Maske ve Yelek İhlal Denetimi</h1>
+      <p class="project-lead">
+        Fabrika, şantiye veya kamera görüntülerinde kişileri tespit edip baret, maske ve yelek kullanımını
+        kontrol eden; ihlalleri kanıt görseli, zaman bilgisi ve Excel raporuyla kaydeden bilgisayarlı görü sistemi.
+      </p>
+      <div class="project-meta">
+        <div class="meta-item"><span class="meta-label">Tür</span><strong>Denetim Yardımcısı</strong></div>
+        <div class="meta-item"><span class="meta-label">Odak</span><strong>PPE İhlal Tespiti</strong></div>
+        <div class="meta-item"><span class="meta-label">Arayüz</span><strong>Streamlit + CLI</strong></div>
+        <div class="meta-item"><span class="meta-label">Kaynak</span><strong><a href="https://github.com/expony/ppe-tespit-sistemi" target="_blank" rel="noopener noreferrer">GitHub Repo</a></strong></div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="detail-grid">
+        <div class="detail-main">
+          <div class="panel">
+            <h2>Projenin Amacı</h2>
+            <p>
+              Bu projenin amacı, iş güvenliği ekipmanlarının (PPE) kullanımını kamera görüntüsü üzerinden
+              otomatik olarak denetlemektir. Sistem; sahadaki kişileri algılar, her kişi için baret, maske ve
+              yelek kontrolü yapar ve eksik ekipman tespit ettiğinde olayı kayıt altına alır.
+            </p>
+            <p>
+              Hedef, manuel izlemeyi tamamen değiştirmek değil; denetim sürecini hızlandıran, kanıt üreten ve
+              tekrarlanabilir bir yardımcı sistem sunmaktır. Kişi kimliği veya yüz tanıma yapılmaz; odak yalnızca
+              ekipman uyumudur.
+            </p>
+          </div>
+
+          <div class="panel">
+            <h2>Ne Yapar?</h2>
+            <ul class="feature-list">
+              <li><strong>Kişi tespiti:</strong> Görüntüdeki kişileri YOLOv8 tabanlı PPE modeliyle bulur.</li>
+              <li><strong>PPE kontrolü:</strong> Her kişi için baret, maske ve yelek var/yok durumunu değerlendirir.</li>
+              <li><strong>NO-* sınıfları:</strong> Modelin ürettiği <code>NO-Hardhat</code>, <code>NO-Mask</code>, <code>NO-Safety Vest</code> gibi eksiklik sınıflarını da kullanır.</li>
+              <li><strong>Geçici takip:</strong> Kareler arası IoU eşleştirmesiyle aynı kişiyi geçici ID ile izler; bu kimlik değil, sadece olay takibidir.</li>
+              <li><strong>Olay kaydı:</strong> İhlali tek satırda birleştirir; başlangıç/bitiş, süre, dakika, eksik ekipman ve kanıt görselini kaydeder.</li>
+              <li><strong>Canlı arayüz:</strong> Video, fotoğraf, webcam/RTSP kaynağında işaretli kareleri canlı gösterir; Excel ve ZIP indirme sunar.</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h2>Nasıl Çalışır?</h2>
+            <div class="pipeline">
+              <div class="pipeline-step"><span>1</span><p>Video/fotoğraf/webcam kaynağı alınır</p></div>
+              <div class="pipeline-step"><span>2</span><p>YOLOv8 PPE modeli kişi ve ekipman kutularını bulur</p></div>
+              <div class="pipeline-step"><span>3</span><p>Kişi bölgesine göre baret/maske/yelek eşleştirilir</p></div>
+              <div class="pipeline-step"><span>4</span><p>NO-* veya eksik pozitif kutu varsa ihlal oluşur</p></div>
+              <div class="pipeline-step"><span>5</span><p>Geçici ID ile olay takip edilir, kanıt kaydedilir</p></div>
+              <div class="pipeline-step"><span>6</span><p>Excel raporu ve kanıt görselleri üretilir</p></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Öne Çıkan Teknik Detaylar</h2>
+            <ul class="feature-list">
+              <li><strong>CPU-only:</strong> GPU veya eğitim gerektirmez; hazır PPE modeliyle çalışır.</li>
+              <li><strong>Model:</strong> <code>ppe_hansung.pt</code> varsayılan model olarak kullanılır.</li>
+              <li><strong>Bölge mantığı:</strong> Kişi kutusunun üstü baret, yüz bölgesi maske, gövde bölgesi yelek için kontrol edilir.</li>
+              <li><strong>Rapor alanları:</strong> Kayıt zamanı, kamera/video, olay başlangıç-bitiş, dakika, süre, eksik ekipman, geçici nesne no, güven ve kanıt görseli.</li>
+              <li><strong>Gizlilik:</strong> Kimlik tanıma yok; Excel'e yalnızca denetim için gerekli alanlar yazılır.</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="detail-side">
+          <div class="panel">
+            <h3>Kullanılan Teknolojiler</h3>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Ultralytics YOLOv8</span>
+              <span class="tag">OpenCV</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">NumPy</span>
+              <span class="tag">openpyxl</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Kontrol Edilen Ekipmanlar</h3>
+            <div class="legend-list">
+              <div class="legend-item"><span class="swatch ok"></span><div><strong>Baret</strong><small>Hardhat / NO-Hardhat</small></div></div>
+              <div class="legend-item"><span class="swatch spotted"></span><div><strong>Maske</strong><small>Mask / NO-Mask</small></div></div>
+              <div class="legend-item"><span class="swatch foreign"></span><div><strong>Yelek</strong><small>Safety Vest / NO-Safety Vest</small></div></div>
+              <div class="legend-item"><span class="swatch broken"></span><div><strong>İhlal Kaydı</strong><small>Kanıt + Excel satırı</small></div></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Kullanım Senaryoları</h3>
+            <ul class="compact-list">
+              <li>Video dosyası analizi</li>
+              <li>Fotoğraf ile hızlı kontrol</li>
+              <li>Webcam / RTSP canlı denetim</li>
+              <li>Excel ve kanıt ZIP çıktısı</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Uygulama Ekranları</p>
+          <h2>Görseller ve Açıklamalar</h2>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-full="../assets/projects/ppe-tespit/ppe-ekran-goruntusu.png" data-caption="Ana Arayüz — Streamlit tabanlı canlı denetim ekranı; kaynak seçimi, ayarlar, canlı sayaçlar ve rapor indirme alanlarını bir arada sunar.">
+            <img src="../assets/projects/ppe-tespit/ppe-ekran-goruntusu.png" alt="PPE tespit sistemi ana arayüz ekran görüntüsü" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption>
+            <strong>Ana Arayüz.</strong> Streamlit tabanlı web arayüzü; video, fotoğraf veya webcam/RTSP kaynağı seçmeyi sağlar. Sol panelden güven eşiği, görüntü boyutu ve örnekleme gibi ayarlar yönetilir; sağ tarafta canlı sayaçlar ve rapor çıktıları yer alır.
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-full="../assets/projects/ppe-tespit/ppe-video-tespit.png" data-caption="Video Üzerinden Tespit — Yüklenen videoda kişiler ve PPE ekipmanları kutulanır; eksik ekipmanlar etiketlenir.">
+            <img src="../assets/projects/ppe-tespit/ppe-video-tespit.png" alt="Video üzerinde PPE tespiti" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption>
+            <strong>Video Üzerinden Tespit.</strong> Yüklenen video üzerinde model kişileri ve ekipmanları algılar. Kişi kutuları, ekipman/eksiklik etiketleri ve zaman bilgisi kare üzerine işlenir; böylece ihlalin hangi anda oluştuğu görsel olarak doğrulanabilir.
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-full="../assets/projects/ppe-tespit/ppe-webcam-canli-analiz.png" data-caption="Canlı Webcam Analizi — Webcam veya telefon kamerası üzerinden gerçek zamanlı PPE denetimi yapılır.">
+            <img src="../assets/projects/ppe-tespit/ppe-webcam-canli-analiz.png" alt="Webcam üzerinden canlı PPE analizi" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption>
+            <strong>Canlı Webcam Analizi.</strong> Sistem webcam veya telefon kamerasından gelen akışı canlı işler. Bu mod, sahada anlık denetim senaryosunu gösterir; tespit edilen kişi sayısı, işlenen kare ve ihlal kayıtları gerçek zamanlı güncellenir.
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-full="../assets/projects/ppe-tespit/ppe-ihlal-verileri.png" data-caption="İhlal Verileri — Tespit edilen ihlaller zaman, eksik ekipman, geçici ID, güven ve kanıt görseliyle listelenir.">
+            <img src="../assets/projects/ppe-tespit/ppe-ihlal-verileri.png" alt="PPE ihlal verileri tablosu" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption>
+            <strong>İhlal Verileri.</strong> Yakalanan ihlaller; olay zamanı, eksik ekipman, geçici nesne numarası, kişi güveni ve kanıt görseli bilgisiyle listelenir. Bu yapı, denetim sonrası hızlı inceleme ve raporlama için kullanılır.
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-full="../assets/projects/ppe-tespit/ppe-video-tespit-verileri.png" data-caption="Video Tespit Verileri — Video analizi sırasında oluşan olaylar kare ve süre bilgisiyle kayıt altına alınır.">
+            <img src="../assets/projects/ppe-tespit/ppe-video-tespit-verileri.png" alt="Videoya ait PPE tespit verileri" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption>
+            <strong>Videoya Ait Tespit Verileri.</strong> Video analizi boyunca oluşan olaylar ayrı kayıtlar olarak tutulur. Olay başlangıç/bitiş, dakika, süre ve eksik ekipman bilgisi sayesinde hangi ihlalin ne kadar sürdüğü izlenebilir.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Demo</p>
+          <h2>Video</h2>
+        </div>
+      </div>
+      <div class="video-grid">
+        <figure class="video-card video-card-wide">
+          <video controls preload="metadata" playsinline>
+            <source src="../assets/projects/ppe-tespit/ppe-demo-video.mp4" type="video/mp4">
+            Tarayıcınız video etiketini desteklemiyor.
+          </video>
+          <figcaption>
+            <strong>Canlı Demo Videosu.</strong> PPE Tespit Sistemi'nin webcam/fotoğraf/video akışında nasıl çalıştığını gösteren ekran kaydı. Canlı tespit, işaretli kareler, ihlal kartları ve rapor çıktısı akışı uçtan uca izlenir.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="panel repo-panel">
+        <div>
+          <p class="eyebrow">Kaynak Kod</p>
+          <h2>Projeyi GitHub'da İncele</h2>
+          <p>Kurulum adımları, kaynak kodu ve kullanım detayları için GitHub reposuna göz atabilirsin.</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/expony/ppe-tespit-sistemi" target="_blank" rel="noopener noreferrer">github.com/expony/ppe-tespit-sistemi</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Yakup Buğrahan KAN. GitHub Pages üzerinde yayınlanır.</p>
+      <div class="footer-links">
+        <a href="../projects.html">Projelerim</a>
+        <a href="https://github.com/expony" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Kapat">&times;</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

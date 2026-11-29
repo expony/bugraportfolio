@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Yakup Buğrahan KAN'ın proje portföyü - görüntü işleme, yapay zeka ve yazılım projeleri.">
+  <title>Yakup Buğrahan KAN | Portföy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="index.html" aria-label="Ana sayfa">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>Yakup Buğrahan KAN</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Ana Sayfa</a>
+        <a href="projects.html">Projelerim</a>
+        <a href="https://github.com/expony" target="_blank" rel="noopener noreferrer" class="nav-chip">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-content">
+        <p class="eyebrow">Yazılım & Görüntü İşleme</p>
+        <h1>Fikirleri çalışan <span class="accent">projelere</span> dönüştürüyorum.</h1>
+        <p class="hero-text">
+          Merhaba, ben Yakup Buğrahan KAN. Görüntü işleme, yapay zeka ve yazılım geliştirme alanlarında
+          ürettiğim projeleri burada sergiliyorum. Gerçek problemleri çözen, uygulanabilir
+          ve anlaşılır çözümler geliştirmeyi seviyorum.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="projects.html">Projelerimi Gör</a>
+          <a class="btn btn-ghost" href="https://github.com/expony" target="_blank" rel="noopener noreferrer">GitHub Profilim</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-value">CV</span>
+            <span class="stat-label">Görüntü İşleme</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">AI</span>
+            <span class="stat-label">Akıllı Sistemler</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">PoC</span>
+            <span class="stat-label">Uygulanabilir Prototipler</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-card">
+          <div class="visual-top">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="visual-title">project-preview</span>
+          </div>
+          <div class="visual-body">
+            <div class="code-line"><span class="c-key">odak</span>: <span class="c-str">"Computer Vision"</span></div>
+            <div class="code-line"><span class="c-key">araçlar</span>: [<span class="c-str">"OpenCV"</span>, <span class="c-str">"Python"</span>, <span class="c-str">"AI"</span>]</div>
+            <div class="code-line"><span class="c-key">hedef</span>: <span class="c-str">"Gerçek problemi çözmek"</span></div>
+            <div class="visual-grid">
+              <div class="mini-metric"><span>Analiz</span><strong>Gerçek Zamanlı</strong></div>
+              <div class="mini-metric"><span>Çıktı</span><strong>Rapor & Görsel</strong></div>
+              <div class="mini-metric"><span>Yaklaşım</span><strong>Uçtan Uca</strong></div>
+              <div class="mini-metric"><span>Paylaşım</span><strong>Açık Kaynak</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Öne Çıkan</p>
+          <h2>Seçili Proje</h2>
+        </div>
+        <a href="projects.html" class="text-link">Tüm projeler &rarr;</a>
+      </div>
+
+      <article class="featured-card">
+        <div class="featured-media">
+          <img src="assets/projects/vision-qc/karisik.jpeg" alt="Vision-QC mercimek kalite kontrol tespiti" loading="lazy">
+          <div class="media-badge">Computer Vision</div>
+        </div>
+        <div class="featured-body">
+          <p class="project-type">PoC / Görüntü İşleme</p>
+          <h3>Vision-QC: Optik Kalite Kontrol Sistemi</h3>
+          <p>
+            Kırmızı ve yeşil mercimek hatları için geliştirilmiş yapay zeka destekli optik kalite kontrol
+            simülasyonu. Watershed segmentasyonu, CIE-Lab renk analizi ve sanal valf simülasyonu ile
+            kusurlu taneleri tespit eder.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">NumPy</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="projects/vision-qc.html">Projeyi İncele</a>
+            <a class="btn btn-ghost" href="https://github.com/expony/vision-qc" target="_blank" rel="noopener noreferrer">Kaynak Kod</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Yakup Buğrahan KAN. GitHub Pages üzerinde yayınlanır.</p>
+      <div class="footer-links">
+        <a href="projects.html">Projelerim</a>
+        <a href="https://github.com/expony" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

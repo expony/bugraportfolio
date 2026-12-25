@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Drone Sim quadcopter CAD modeli. Gövde, kamera ve dört pervane.">
+  <title>Drone Sim · CAD Modeli | Yakup Buğrahan KAN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="../index.html" aria-label="Ana sayfa">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>Yakup Buğrahan KAN</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html">Ana Sayfa</a>
+        <a href="../projects.html#cad" class="active">Projelerim</a>
+        <a href="https://github.com/expony" target="_blank" rel="noopener noreferrer" class="nav-chip">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="drone-sim-cad">
+    <section class="project-hero container cad-hero">
+      <a href="../projects.html#cad" class="back-link">&larr; CAD projelerine dön</a>
+      <p class="eyebrow">Mekanik tasarım / Quadcopter</p>
+      <h1>Drone Sim · CAD Modeli</h1>
+      <p class="project-lead">Dört pervaneli bir drone’un gövdesini, kamera modülünü ve pervanelerini ayrı parçalar olarak modelledim. Bu geometriyi daha sonra Simscape Multibody’deki uçuş modeline taşıdım.</p>
+      <div class="tags cad-tags"><span class="tag">STEP Geometrisi</span><span class="tag">6 Parça</span><span class="tag">Quadcopter</span></div>
+    </section>
+
+    <section class="section container cad-overview" aria-label="Drone montajı ve bileşenleri">
+      <div class="detail-grid">
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-caption="Drone montajı — Dört pervane, gövde altındaki kamera ve iniş kızakları bir arada. Görsel, STEP parçalarından oluşturuldu.">
+            <img src="../assets/projects/drone-sim-cad/montaj.webp" alt="Drone montajı" fetchpriority="high">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption><strong>Drone montajı</strong>Dört pervane, gövde altındaki kamera ve iniş kızakları bir arada. Görsel, STEP parçalarından oluşturuldu.</figcaption>
+        </figure>
+        <div class="panel">
+          <h2>Montajı Oluşturan Parçalar</h2>
+          <ul class="feature-list">
+            <li><strong>Gövde.</strong> Dört motor yuvasını birleştiren ana form ve alt bölümdeki iki iniş kızağı.</li>
+            <li><strong>Kamera.</strong> Gövdenin altına sabitlenen ayrı kamera modeli.</li>
+            <li><strong>Dört pervane.</strong> Ön, arka, sağ ve sol pervaneler ayrı geometri olarak tutuluyor. Her pervanenin göbek ekseni uçuş modelindeki dönme mafsalına referans veriyor.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section container" aria-labelledby="drone-cad-views">
+      <div class="section-head"><h2 id="drone-cad-views">Model Görünümleri</h2></div>
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-caption="Üst görünüm — Karşılıklı pervane çiftleri ve dört kolun gövde çevresindeki yerleşimi.">
+            <img src="../assets/projects/drone-sim-cad/ust.webp" alt="Üst görünüm" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption><strong>Üst görünüm</strong>Karşılıklı pervane çiftleri ve dört kolun gövde çevresindeki yerleşimi.</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-caption="Ayrılmış görünüm — Dört pervane ve kamera, bağlantı bölgelerini göstermek için gövdeden geçici olarak ayrıldı.">
+            <img src="../assets/projects/drone-sim-cad/parcalar.webp" alt="Ayrılmış görünüm" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption><strong>Ayrılmış görünüm</strong>Dört pervane ve kamera, bağlantı bölgelerini göstermek için gövdeden geçici olarak ayrıldı.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section container">
+      <div class="panel repo-panel">
+        <div>
+          <h2>MATLAB ve Simulink Uçuş Testi</h2>
+          <p>Aynı gövde ve pervanelerin yan rüzgâr altında kare rota takibini, blok bağlantılarını ve 3B uçuş kaydını incele.</p>
+        </div>
+        <a class="btn btn-primary" href="drone-sim-matlab.html">Projeyi İncele</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Yakup Buğrahan KAN. GitHub Pages üzerinde yayınlanır.</p>
+      <div class="footer-links">
+        <a href="../projects.html">Projelerim</a>
+        <a href="https://github.com/expony" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Kapat">&times;</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

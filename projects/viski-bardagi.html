@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fasetli dış yüzeyi, ağız profili ve taban geometrisiyle incelenen bardak modeli.">
+  <title>Viski Bardağı | Yakup Buğrahan KAN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="../index.html" aria-label="Ana sayfa">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>Yakup Buğrahan KAN</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html">Ana Sayfa</a>
+        <a href="../projects.html#cad" class="active" aria-current="true">Projelerim</a>
+        <a href="https://github.com/expony" target="_blank" rel="noopener noreferrer" class="nav-chip">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="project-hero container cad-hero">
+      <a href="../projects.html#cad" class="back-link">&larr; CAD projelerine dön</a>
+      <p class="eyebrow">Ürün tasarımı / Form</p>
+      <h1>Viski Bardağı</h1>
+      <p class="project-lead">Bu çalışmada viski bardağının formunu, ağız profilinden tabana uzanan yüzeyleri üzerinden ele aldım. Modeli iki açıdan inceleyerek fasetlerin dış siluete ve ağız çevresine etkisini gösteriyorum.</p>
+      <div class="tags cad-tags">
+        <span class="tag">SolidWorks</span>
+        <span class="tag">Ürün Formu</span>
+        <span class="tag">Yüzey Geometrisi</span>
+      </div>
+    </section>
+
+    <section class="section container cad-overview" aria-label="Model ve tasarım detayları">
+      <div class="detail-grid">
+        <figure class="gallery-item cad-figure">
+          <button class="lightbox-trigger" type="button" data-caption="Üç çeyrek görünüm — Dış siluet, fasetler ve taban formu bir arada.">
+            <img src="../assets/projects/viski-bardagi/genel.webp" alt="Viski Bardağı modeli, üç çeyrek görünüm" width="1200" height="750" fetchpriority="high">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption><strong>Üç çeyrek görünüm</strong>Dış siluet, fasetler ve taban formu bir arada.</figcaption>
+        </figure>
+        <div class="panel">
+          <h2>Tasarım Detayları</h2>
+          <ul class="feature-list">
+              <li><strong>Dış yüzey.</strong> Çevre boyunca tekrar eden yüzeyler bardağın dış formunu oluşturuyor.</li>
+              <li><strong>Ağız profili.</strong> Üst görünüm, iç açıklığı ve ağız kenarının dış yüzeylerle birleşimini gösteriyor.</li>
+              <li><strong>Taban.</strong> Üç çeyrek görünüm, alt bölümdeki yüzeylerin formu nasıl tamamladığını ortaya çıkarıyor.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="model-views">
+      <div class="section-head">
+        <h2 id="model-views">Model Görünümleri</h2>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-item cad-figure">
+          <button class="lightbox-trigger" type="button" data-caption="Üst görünüm — Ağız kenarı, iç açıklık ve çevre boyunca tekrar eden geometri.">
+            <img src="../assets/projects/viski-bardagi/ust.webp" alt="Viski Bardağı modeli, üst görünüm" width="1200" height="750" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption><strong>Üst görünüm</strong>Ağız kenarı, iç açıklık ve çevre boyunca tekrar eden geometri.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Yakup Buğrahan KAN. GitHub Pages üzerinde yayınlanır.</p>
+      <div class="footer-links">
+        <a href="../projects.html">Projelerim</a>
+        <a href="https://github.com/expony" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Kapat">&times;</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

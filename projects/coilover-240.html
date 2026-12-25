@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Helisel yay, damper ve ön yük ayar bileziğinden oluşan coilover süspansiyon montajı.">
+  <title>Coilover 240 | Yakup Buğrahan KAN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="../index.html" aria-label="Ana sayfa">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>Yakup Buğrahan KAN</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html">Ana Sayfa</a>
+        <a href="../projects.html#cad" class="active" aria-current="true">Projelerim</a>
+        <a href="https://github.com/expony" target="_blank" rel="noopener noreferrer" class="nav-chip">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="project-hero container cad-hero">
+      <a href="../projects.html#cad" class="back-link">&larr; CAD projelerine dön</a>
+      <p class="eyebrow">Süspansiyon / Montaj</p>
+      <h1>Coilover 240</h1>
+      <p class="project-lead">Yay ile damperi aynı eksende konumlandıran bir coilover montajı modelledim. Bileşenleri ayrı parçalara ayırarak yay oturma yüzeylerini, ön yük bileziğini ve montaj uçlarını görünür kıldım.</p>
+      <div class="tags cad-tags">
+        <span class="tag">SolidWorks</span>
+        <span class="tag">Mekanik Montaj</span>
+        <span class="tag">Helisel Yay</span>
+      </div>
+    </section>
+
+    <section class="section container cad-overview" aria-label="Model ve tasarım detayları">
+      <div class="detail-grid">
+        <figure class="gallery-item cad-figure">
+          <button class="lightbox-trigger" type="button" data-caption="Montaj görünümü — Helisel yay, damper gövdesi ve bağlantı uçları bir arada.">
+            <img src="../assets/projects/coilover-240/genel.webp" alt="Coilover 240 modeli, montaj görünümü" width="1200" height="750" fetchpriority="high">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption><strong>Montaj görünümü</strong>Helisel yay, damper gövdesi ve bağlantı uçları bir arada.</figcaption>
+        </figure>
+        <div class="panel">
+          <h2>Tasarım Detayları</h2>
+          <ul class="feature-list">
+              <li><strong>Yay ve damper.</strong> Helisel yay, damper gövdesinin çevresine ve yayın iki oturma yüzeyi arasına yerleşiyor.</li>
+              <li><strong>Ön yük bileziği.</strong> Dişli gövde üzerindeki bilezik, yay oturma yüksekliğinin ayarlanacağı bölgeyi gösteriyor.</li>
+              <li><strong>Bağlantı uçları.</strong> Montaj gözleri, grubun iki ucundaki bağlantı geometrisini tanımlıyor.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="model-views">
+      <div class="section-head">
+        <h2 id="model-views">Model Görünümleri</h2>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-item cad-figure">
+          <button class="lightbox-trigger" type="button" data-caption="Eksen görünümü — Yay tablası, ön yük bileziği ve montaj gözlerinin boyuna yerleşimi.">
+            <img src="../assets/projects/coilover-240/eksen.webp" alt="Coilover 240 modeli, eksen görünümü" width="1200" height="750" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption><strong>Eksen görünümü</strong>Yay tablası, ön yük bileziği ve montaj gözlerinin boyuna yerleşimi.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Yakup Buğrahan KAN. GitHub Pages üzerinde yayınlanır.</p>
+      <div class="footer-links">
+        <a href="../projects.html">Projelerim</a>
+        <a href="https://github.com/expony" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Kapat">&times;</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

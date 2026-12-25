@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bükümlü yan yüzeyleri, bağlantı bölgeleri ve panel açıklıkları olan sac metal anahtar kutusu.">
+  <title>Switch Box | Yakup Buğrahan KAN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="../index.html" aria-label="Ana sayfa">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>Yakup Buğrahan KAN</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html">Ana Sayfa</a>
+        <a href="../projects.html#cad" class="active" aria-current="true">Projelerim</a>
+        <a href="https://github.com/expony" target="_blank" rel="noopener noreferrer" class="nav-chip">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="project-hero container cad-hero">
+      <a href="../projects.html#cad" class="back-link">&larr; CAD projelerine dön</a>
+      <p class="eyebrow">Sac metal / Muhafaza</p>
+      <h1>Switch Box</h1>
+      <p class="project-lead">Bir anahtar kutusunu sac metal parça olarak modelledim. Ana yüzey, bükülen kenarlar ve bağlantı açıklıkları tek modelde takip edilebiliyor.</p>
+      <div class="tags cad-tags">
+        <span class="tag">SolidWorks</span>
+        <span class="tag">Sac Metal</span>
+        <span class="tag">Büküm</span>
+      </div>
+    </section>
+
+    <section class="section container cad-overview" aria-label="Model ve tasarım detayları">
+      <div class="detail-grid">
+        <figure class="gallery-item cad-figure">
+          <button class="lightbox-trigger" type="button" data-caption="Bükülmüş kutu — Hava yarıklarının, fan ızgarasının ve montaj kulaklarının dışarıdan görünümü.">
+            <img src="../assets/projects/switch-box/genel.webp" alt="Switch Box modeli, bükülmüş kutu" width="1200" height="750" fetchpriority="high">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption><strong>Bükülmüş kutu</strong>Hava yarıklarının, fan ızgarasının ve montaj kulaklarının dışarıdan görünümü.</figcaption>
+        </figure>
+        <div class="panel">
+          <h2>Tasarım Detayları</h2>
+          <ul class="feature-list">
+              <li><strong>Bükümlü form.</strong> Ana yüzey ve flanşlar bükümlerle kutu formunu oluşturuyor.</li>
+              <li><strong>Havalandırma.</strong> Yan yüzde tekrarlanan hava yarıkları ve diğer yüzde fan ızgarası yer alıyor.</li>
+              <li><strong>Montaj ve kilitleme.</strong> Montaj kulaklarındaki bağlantı delikleri ve kenarlardaki kilit tırnakları muhafazaya entegre.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="model-views">
+      <div class="section-head">
+        <h2 id="model-views">Model Görünümleri</h2>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-item cad-figure">
+          <button class="lightbox-trigger" type="button" data-caption="İç yüzey — Muhafazanın açık tarafından yan panel, kenar kıvrımları ve kutu derinliği.">
+            <img src="../assets/projects/switch-box/arka.webp" alt="Switch Box modeli, i̇ç yüzey" width="1200" height="750" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption><strong>İç yüzey</strong>Muhafazanın açık tarafından yan panel, kenar kıvrımları ve kutu derinliği.</figcaption>
+        </figure>
+        <figure class="gallery-item cad-figure">
+          <button class="lightbox-trigger" type="button" data-caption="Sac açınımı — Deliklerin, havalandırma açıklıklarının ve montaj kulaklarının düz sac üzerindeki yerleşimi.">
+            <img src="../assets/projects/switch-box/acinim.webp" alt="Switch Box modeli, sac açınımı" width="1200" height="750" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption><strong>Sac açınımı</strong>Deliklerin, havalandırma açıklıklarının ve montaj kulaklarının düz sac üzerindeki yerleşimi.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Yakup Buğrahan KAN. GitHub Pages üzerinde yayınlanır.</p>
+      <div class="footer-links">
+        <a href="../projects.html">Projelerim</a>
+        <a href="https://github.com/expony" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Kapat">&times;</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

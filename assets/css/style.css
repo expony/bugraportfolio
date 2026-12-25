@@ -163,9 +163,9 @@ p, h1, h2, h3 { margin-top: 0; }
 }
 .featured-body, .project-body { padding: 2rem; }
 .project-type { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.6rem; }
-.featured-body h3, .project-body h2 { font-size: 1.55rem; line-height: 1.25; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
-.project-body h2 { font-size: 1.35rem; }
-.project-body h2 a:hover { color: var(--accent); }
+.featured-body h3, .project-body h3 { font-size: 1.55rem; line-height: 1.25; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+.project-body h3 { font-size: 1.35rem; }
+.project-body h3 a:hover { color: var(--accent); }
 .featured-body p, .project-body p { color: var(--muted); margin-bottom: 1.25rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
 .tag {
@@ -178,6 +178,12 @@ p, h1, h2, h3 { margin-top: 0; }
 .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; }
 .project-card { overflow: hidden; display: flex; flex-direction: column; }
 .project-media { aspect-ratio: 16 / 10; }
+.project-jump { margin-top: 1.5rem; }
+#yazilim, #cad { scroll-margin-top: 5rem; }
+.cad-media img, .cad-figure img { aspect-ratio: 16 / 10; object-fit: contain; }
+.cad-hero .back-link { display: table; }
+.cad-tags { margin: 1.25rem 0 0; }
+.cad-overview { padding-top: 0.75rem; }
 .project-body { flex: 1; display: flex; flex-direction: column; }
 .project-body .card-actions { margin-top: auto; }
 .project-card-placeholder .placeholder-media {
@@ -342,4 +348,24 @@ p, h1, h2, h3 { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Drone project pages */
+#simulasyon, .drone-section { scroll-margin-top: 5rem; }
+.drone-featured-image { display: block; }
+.drone-featured-image img { object-fit: contain; }
+.drone-sim-matlab .video-card { width: min(100%, 960px); margin-inline: auto; }
+.drone-figures { display: grid; gap: 1.5rem; }
+.drone-section .detail-grid + .drone-figures, .drone-note { margin-top: 1.5rem; }
+.drone-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.drone-metrics { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-bottom: 0.9rem; }
+.drone-metrics th, .drone-metrics td { padding: 0.6rem 0.35rem; border-bottom: 1px solid var(--line); }
+.drone-metrics th:first-child { text-align: left; }
+.drone-metrics th:not(:first-child), .drone-metrics td { text-align: right; }
+.drone-metrics tbody th { color: var(--muted); font-weight: 500; }
+.drone-origin summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.drone-origin[open] summary { margin-bottom: 1rem; }
+@media (max-width: 720px) {
+  .drone-steps { grid-template-columns: 1fr; }
+  .drone-featured-image { min-height: 0; }
 }

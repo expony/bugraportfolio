@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simscape Multibody quadcopter modeli ve yan rüzgâr altında kare rota PID karşılaştırması.">
+  <title>Drone Sim · MATLAB Uçuş Testi | Yakup Buğrahan KAN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="../index.html" aria-label="Ana sayfa">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>Yakup Buğrahan KAN</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html">Ana Sayfa</a>
+        <a href="../projects.html#simulasyon" class="active">Projelerim</a>
+        <a href="https://github.com/expony" target="_blank" rel="noopener noreferrer" class="nav-chip">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="drone-sim-matlab">
+    <section class="project-hero container cad-hero">
+      <a href="../projects.html#simulasyon" class="back-link">&larr; Simülasyon projelerine dön</a>
+      <p class="eyebrow">MATLAB / Simulink / Simscape Multibody</p>
+      <h1>Drone Sim · MATLAB Uçuş Testi</h1>
+      <p class="project-lead">Drone Sim CAD modelini Simscape Multibody’ye aktararak altı serbestlik dereceli bir uçuş simülasyonu kurdum. Aynı kare rota ve yan rüzgâr senaryosunda iki yatay PID ayarını karşılaştırdım. Ayarlı modelde kare hattan en büyük sapma 11,04 cm’den 3,18 cm’ye indi.</p>
+
+      <div class="project-meta">
+        <div class="meta-item"><span class="meta-label">Simülasyon</span><strong>28 s</strong></div>
+        <div class="meta-item"><span class="meta-label">Hedef İrtifa</span><strong>0,55 m</strong></div>
+        <div class="meta-item"><span class="meta-label">Kare Rota</span><strong>0,80 × 0,80 m</strong></div>
+        <div class="meta-item"><span class="meta-label">Yan Rüzgâr</span><strong>3,0 m/s · esintide 4,5 m/s</strong></div>
+      </div>
+      <nav class="hero-actions project-jump" aria-label="Uçuş testi bölümleri">
+        <a class="btn btn-ghost" href="#ucus-videosu">Uçuş Videosu</a>
+        <a class="btn btn-ghost" href="#ucus-sonuclari">Grafikler ve Sonuçlar</a>
+        <a class="btn btn-ghost" href="#simulink-modeli">Simulink Modeli</a>
+      </nav>
+    </section>
+
+    <section class="section container drone-section" id="ucus-videosu" aria-labelledby="flight-video-title">
+      <div class="section-head"><h2 id="flight-video-title">3B Uçuş Videosu</h2></div>
+      <figure class="video-card">
+        <video controls preload="metadata" playsinline poster="../assets/projects/drone-sim-matlab/ucus-kapagi.webp">
+          <source src="../assets/projects/drone-sim-matlab/ucus.mp4" type="video/mp4">
+          <a href="../assets/projects/drone-sim-matlab/ucus.mp4">Uçuş videosunu aç</a>
+        </video>
+        <figcaption><strong>Ayarlı PID koşusu</strong>Simscape Multibody Explorer kaydında kalkış, kare rota, çıkış noktasına dönüş, iniş ve pervanelerin duruşu görülüyor.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section container drone-section" id="ucus-sonuclari" aria-labelledby="flight-results-title">
+      <div class="section-head"><h2 id="flight-results-title">Uçuş Testi ve Sonuçlar</h2></div>
+      <div class="detail-grid">
+        <div class="panel">
+          <h3>Test nasıl yapıldı?</h3>
+          <p>Model 0,55 m’ye kalktı, 0,80 m kenarlı karenin dört ayağını izledi ve kalkış noktasına dönüp indi. Köşelerde kısa beklemeler vardı. Yanal rüzgâr rotanın başında kademeli devreye girdi, esintide 4,5 m/s’ye çıktı ve iniş yaklaşımından önce kesildi.</p>
+          <p>Her iki koşuda rota ve rüzgâr profili aynıydı. Yalnızca X ve Y konum PID kazançları değiştirildi. Yatay sapmayı 3,5–17,0 s aralığında, drone’un anlık XY konumu ile kare hattındaki en yakın nokta arasındaki mesafe olarak ölçtüm.</p>
+        </div>
+        <div class="panel">
+          <h3>Yatay PID Karşılaştırması</h3>
+          <table class="drone-metrics">
+            <thead><tr><th scope="col">Ölçüm</th><th scope="col">Önceki</th><th scope="col">Ayarlı</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">En büyük sapma</th><td>11,04 cm</td><td><strong>3,18 cm</strong></td></tr>
+              <tr><th scope="row">RMS sapma</th><td>4,20 cm</td><td><strong>1,01 cm</strong></td></tr>
+            </tbody>
+          </table>
+          <p>En büyük sapma %71,2 azaldı.</p>
+        </div>
+      </div>
+      <div class="drone-figures">
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-caption="Kare rota, zamana bağlı sapma ve rüzgâr — Sol grafik, hedef kare ile iki PID koşusunun XY izlerini gösteriyor. Sağ üstte kare hatta uzaklık, sağ altta iki koşuya da uygulanan aynı rüzgâr profili var.">
+            <img src="../assets/projects/drone-sim-matlab/pid-karsilastirma.webp" alt="Kare rota, zamana bağlı sapma ve rüzgâr" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption><strong>Kare rota, zamana bağlı sapma ve rüzgâr</strong>Sol grafik, hedef kare ile iki PID koşusunun XY izlerini gösteriyor. Sağ üstte kare hatta uzaklık, sağ altta iki koşuya da uygulanan aynı rüzgâr profili var. <a class="text-link" href="../assets/projects/drone-sim-matlab/pid-karsilastirma.webp" target="_blank" rel="noopener">Tam çözünürlük ↗</a></figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-caption="İrtifa, pervane devri ve zemin teması — Üst grafik hedef ile ölçülen göreli irtifayı, orta grafik dört pervanenin devrini gösteriyor. Alttaki temas sinyali ve kesikli çizgi, 25,11 saniyedeki iniş temasını işaretliyor.">
+            <img src="../assets/projects/drone-sim-matlab/ucus-telemetri.webp" alt="İrtifa, pervane devri ve zemin teması" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption><strong>İrtifa, pervane devri ve zemin teması</strong>Üst grafik hedef ile ölçülen göreli irtifayı, orta grafik dört pervanenin devrini gösteriyor. Alttaki temas sinyali ve kesikli çizgi, 25,11 saniyedeki iniş temasını işaretliyor. <a class="text-link" href="../assets/projects/drone-sim-matlab/ucus-telemetri.webp" target="_blank" rel="noopener">Tam çözünürlük ↗</a></figcaption>
+        </figure>
+      </div>
+      <div class="panel drone-note">
+        <h3>İniş ve motorların duruşu</h3>
+        <p>Ayarlı simülasyonda ilk iniş teması 25,11 s’de gerçekleşti. Drone, kalkış noktasının yatayda 0,53 mm yakınına 3,21 cm/s düşey hızla temas etti. Temas doğrulandıktan sonra motor komutları kademeli azaltıldı ve koşunun sonunda dört pervane de 0 dev/dk’ya ulaştı.</p>
+      </div>
+    </section>
+
+    <section class="section container drone-section" id="simulink-modeli" aria-labelledby="simulink-title">
+      <div class="section-head"><h2 id="simulink-title">Simulink Modeli ve Bağlantılar</h2></div>
+      <div class="drone-figures">
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-caption="Son model · drone_pid.slx — Altı serbestlik dereceli gövde, konum ve yönelim kontrolü, rüzgâr girdisi, zemin teması ve dört pervane kolunun gerçek Simulink diyagramı.">
+            <img src="../assets/projects/drone-sim-matlab/simulink-ucus-modeli.png" alt="Son model · drone_pid.slx" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption><strong>Son model · drone_pid.slx</strong>Altı serbestlik dereceli gövde, konum ve yönelim kontrolü, rüzgâr girdisi, zemin teması ve dört pervane kolunun gerçek Simulink diyagramı. <a class="text-link" href="../assets/projects/drone-sim-matlab/simulink-ucus-modeli.png" target="_blank" rel="noopener">Tam çözünürlük ↗</a></figcaption>
+        </figure>
+        <div class="drone-steps">
+          <article class="panel">
+            <h3>Gövde ve pervaneler</h3>
+            <p><strong>World Frame</strong>, <strong>Gövde 6-DOF</strong> mafsalı üzerinden gövdeye bağlanıyor. Böylece model üç eksende öteleyip üç eksen etrafında dönebiliyor. Gövde, kamera ve dört pervane <strong>File Solid</strong> bloklarıyla içe alınıyor. Kamera sabit bir <strong>Rigid Transform</strong> üzerinden, pervaneler ise dört ayrı <strong>Revolute Joint</strong> üzerinden gövdeye bağlanıyor.</p>
+          </article>
+          <article class="panel">
+            <h3>Sensörler ve PID</h3>
+            <p><strong>Transform Sensor</strong> blokları dünya ile gövde arasındaki konumu, hızı, dönüş matrisini ve açısal hızı ölçüyor. <strong>PS-Simulink Converter</strong> blokları fiziksel sinyalleri denetleyiciye aktarıyor. 250 Hz’de çalışan dış PID konum hatasından kuvvet ve yönelim hedefi üretiyor. İç PID, gövdeyi bu yönelime döndürmek için gereken momenti hesaplıyor.</p>
+          </article>
+          <article class="panel">
+            <h3>Motor komutu ve geri besleme</h3>
+            <p>Motor dağıtıcısı itki ve moment talebini dört pervaneye paylaştırıyor. <strong>Motor torkları</strong> bloğu ile <strong>Simulink-PS Converter</strong> blokları dört ayrı tork komutunu mafsallara taşıyor. Ölçülen pervane hızları <strong>Pervane hızları</strong> bloğunda birleşip PID’ye dönüyor. Denetleyici bu hızlardan oluşan itki ve momenti hesaplıyor.</p>
+          </article>
+          <article class="panel">
+            <h3>Rüzgâr, zemin ve kayıt</h3>
+            <p><strong>Yandan rüzgâr</strong> bloğu rüzgâr kuvvetini gövde eksenlerine dönüştürüyor. Dört kızak noktasındaki temas modeli zemin kuvvetini, momentini ve temas bilgisini üretiyor. Hava, zemin ve rüzgâr katkıları toplandıktan sonra gövdeye <strong>External Force and Torque</strong> bloğuyla uygulanıyor. Konum, hedef, pervane devri, rüzgâr ve temas sinyalleri MATLAB’a kaydediliyor.</p>
+          </article>
+        </div>
+        <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-caption="Bağlantı detayı · PID ve kuvvet hattı — Diyagramın bu kesitinde sensör dönüşümleri, PID bloğu, rüzgâr kuvvetinin toplama hattına girişi ve kuvvet/moment dönüşümleri yakından görülüyor.">
+            <img src="../assets/projects/drone-sim-matlab/simulink-pid-detay.png" alt="Bağlantı detayı · PID ve kuvvet hattı" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption><strong>Bağlantı detayı · PID ve kuvvet hattı</strong>Diyagramın bu kesitinde sensör dönüşümleri, PID bloğu, rüzgâr kuvvetinin toplama hattına girişi ve kuvvet/moment dönüşümleri yakından görülüyor. <a class="text-link" href="../assets/projects/drone-sim-matlab/simulink-pid-detay.png" target="_blank" rel="noopener">Tam çözünürlük ↗</a></figcaption>
+        </figure>
+        <details class="panel drone-origin">
+          <summary>Başlangıç modelini de incele</summary>
+          <figure class="gallery-item">
+          <button class="lightbox-trigger" type="button" data-caption="Başlangıç modeli · drone.slx — Masaüstündeki başlangıç diyagramı. Son uçuş modelinde gövde ve pervane geometrileri korunarak hareket ve kontrol bağlantıları yeniden düzenlendi.">
+            <img src="../assets/projects/drone-sim-matlab/simulink-baslangic.png" alt="Başlangıç modeli · drone.slx" loading="lazy">
+            <span class="zoom-hint" aria-hidden="true">Büyüt</span>
+          </button>
+          <figcaption><strong>Başlangıç modeli · drone.slx</strong>Masaüstündeki başlangıç diyagramı. Son uçuş modelinde gövde ve pervane geometrileri korunarak hareket ve kontrol bağlantıları yeniden düzenlendi. <a class="text-link" href="../assets/projects/drone-sim-matlab/simulink-baslangic.png" target="_blank" rel="noopener">Tam çözünürlük ↗</a></figcaption>
+        </figure>
+        </details>
+      </div>
+    </section>
+    <section class="section container">
+      <div class="panel repo-panel">
+        <div>
+          <h2>Drone Sim CAD Modeli</h2>
+          <p>Gövdeyi, kamerayı ve dört pervaneyi üst, montaj ve ayrılmış görünümlerde incele.</p>
+        </div>
+        <a class="btn btn-primary" href="drone-sim-cad.html">Projeyi İncele</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Yakup Buğrahan KAN. GitHub Pages üzerinde yayınlanır.</p>
+      <div class="footer-links">
+        <a href="../projects.html">Projelerim</a>
+        <a href="https://github.com/expony" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Kapat">&times;</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

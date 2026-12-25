@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Yakup Buğrahan KAN'ın yazılım, görüntü işleme ve yapay zeka projeleri.">
+  <meta name="description" content="Yakup Buğrahan KAN'ın görüntü işleme, CAD ve MATLAB simülasyon projeleri.">
   <title>Projelerim | Yakup Buğrahan KAN</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,11 +36,17 @@
       <p class="eyebrow">Portföy</p>
       <h1>Projelerim</h1>
       <p class="page-lead">
-        Geliştirdiğim projeleri; amaçları, kullandığım teknolojiler, görseller ve videolarla birlikte burada paylaşıyorum.
+        Görüntü işleme uygulamalarımı, CAD modellerimi ve MATLAB simülasyonlarımı burada paylaşıyorum.
       </p>
+      <div class="hero-actions project-jump">
+        <a class="btn btn-ghost" href="#yazilim">Görüntü İşleme</a>
+        <a class="btn btn-ghost" href="#cad">CAD ve Mekanik Tasarım</a>
+        <a class="btn btn-ghost" href="#simulasyon">Simülasyon ve Kontrol</a>
+      </div>
     </section>
 
-    <section class="section container">
+    <section class="section container" id="yazilim" aria-labelledby="software-title">
+      <div class="section-head"><h2 id="software-title">Görüntü İşleme</h2></div>
       <div class="projects-grid">
         <article class="project-card">
           <a class="project-media" href="projects/vision-qc.html">
@@ -49,7 +55,7 @@
           </a>
           <div class="project-body">
             <p class="project-type">Görüntü İşleme / PoC</p>
-            <h2><a href="projects/vision-qc.html">Vision-QC: Optik Kalite Kontrol Sistemi</a></h2>
+            <h3><a href="projects/vision-qc.html">Vision-QC: Optik Kalite Kontrol Sistemi</a></h3>
             <p>
               Mercimek hatlarında kusurlu taneleri tespit eden, Watershed segmentasyonu ve CIE-Lab renk analizi
               kullanan gerçek zamanlı optik kalite kontrol simülasyonu.
@@ -74,7 +80,7 @@
           </a>
           <div class="project-body">
             <p class="project-type">Computer Vision / Denetim</p>
-            <h2><a href="projects/ppe-tespit.html">PPE Tespit Sistemi: Baret, Maske ve Yelek Denetimi</a></h2>
+            <h3><a href="projects/ppe-tespit.html">PPE Tespit Sistemi: Baret, Maske ve Yelek Denetimi</a></h3>
             <p>
               Kamera görüntüsünde kişileri tespit edip baret, maske ve yelek kullanımını kontrol eden; ihlalleri
               kanıt görseli, süre bilgisi ve Excel raporuyla kaydeden CPU tabanlı denetim yardımcısı.
@@ -92,6 +98,152 @@
           </div>
         </article>
       </div>
+    </section>
+    <section class="section container" id="cad" aria-labelledby="cad-title">
+      <div class="section-head"><h2 id="cad-title">CAD ve Mekanik Tasarım</h2></div>
+      <div class="projects-grid">
+        <article class="project-card">
+          <a class="project-media cad-media" href="projects/drone-sim-cad.html" aria-label="Drone Sim CAD modelini incele">
+            <img src="assets/projects/drone-sim-cad/montaj.webp" alt="Drone gövdesi, kamera ve dört pervanenin CAD montajı" width="1440" height="900" loading="lazy">
+          </a>
+          <div class="project-body">
+            <p class="project-type">Mekanik tasarım / Quadcopter</p>
+            <h3><a href="projects/drone-sim-cad.html">Drone Sim · CAD Modeli</a></h3>
+            <p>Gövde, kamera ve dört pervaneden oluşan drone modelinin montaj, üst ve ayrılmış görünümleri.</p>
+            <div class="tags"><span class="tag">STEP Geometrisi</span><span class="tag">Quadcopter</span></div>
+            <div class="card-actions"><a class="btn btn-primary" href="projects/drone-sim-cad.html" aria-label="Drone CAD modeli detaylarını gör">Detayları Gör</a></div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a class="project-media cad-media" href="projects/espresso.html" aria-label="Espresso Makinesi projesini incele">
+            <img src="assets/projects/espresso/genel.webp" alt="Espresso Makinesi modelinin genel görünümü" width="1200" height="750" loading="lazy">
+          </a>
+          <div class="project-body">
+            <p class="project-type">Ürün tasarımı / Montaj</p>
+            <h3><a href="projects/espresso.html">Espresso Makinesi</a></h3>
+            <p>Kazan, demleme grubu, buhar hattı ve damlama haznesini bir araya getiren espresso makinesi modeli.</p>
+            <div class="tags">
+              <span class="tag">SolidWorks</span>
+              <span class="tag">Çok Parçalı Montaj</span>
+              <span class="tag">Ürün Tasarımı</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="projects/espresso.html" aria-label="Espresso Makinesi detaylarını gör">Detayları Gör</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a class="project-media cad-media" href="projects/coilover-240.html" aria-label="Coilover 240 projesini incele">
+            <img src="assets/projects/coilover-240/genel.webp" alt="Coilover 240 modelinin genel görünümü" width="1200" height="750" loading="lazy">
+          </a>
+          <div class="project-body">
+            <p class="project-type">Süspansiyon / Montaj</p>
+            <h3><a href="projects/coilover-240.html">Coilover 240</a></h3>
+            <p>Helisel yay, damper ve ön yük ayar bileziğinden oluşan coilover süspansiyon montajı.</p>
+            <div class="tags">
+              <span class="tag">SolidWorks</span>
+              <span class="tag">Mekanik Montaj</span>
+              <span class="tag">Helisel Yay</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="projects/coilover-240.html" aria-label="Coilover 240 detaylarını gör">Detayları Gör</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a class="project-media cad-media" href="projects/m20-screw-mate.html" aria-label="M20 Vida Mekanizması projesini incele">
+            <img src="assets/projects/m20-screw-mate/genel.webp" alt="M20 Vida Mekanizması modelinin genel görünümü" width="1200" height="750" loading="lazy">
+          </a>
+          <div class="project-body">
+            <p class="project-type">Mekanik hareket / Montaj</p>
+            <h3><a href="projects/m20-screw-mate.html">M20 Vida Mekanizması</a></h3>
+            <p>M20×110 cıvata ve somunda dönme ile eksenel ilerlemeyi bağlayan Screw Mate uygulaması.</p>
+            <div class="tags">
+              <span class="tag">SolidWorks</span>
+              <span class="tag">Screw Mate</span>
+              <span class="tag">M20 × 2,5</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="projects/m20-screw-mate.html" aria-label="M20 Vida Mekanizması detaylarını gör">Detayları Gör</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a class="project-media cad-media" href="projects/switch-box.html" aria-label="Switch Box projesini incele">
+            <img src="assets/projects/switch-box/genel.webp" alt="Switch Box modelinin genel görünümü" width="1200" height="750" loading="lazy">
+          </a>
+          <div class="project-body">
+            <p class="project-type">Sac metal / Muhafaza</p>
+            <h3><a href="projects/switch-box.html">Switch Box</a></h3>
+            <p>Bükümlü yan yüzeyleri, bağlantı bölgeleri ve panel açıklıkları olan sac metal anahtar kutusu.</p>
+            <div class="tags">
+              <span class="tag">SolidWorks</span>
+              <span class="tag">Sac Metal</span>
+              <span class="tag">Büküm</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="projects/switch-box.html" aria-label="Switch Box detaylarını gör">Detayları Gör</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a class="project-media cad-media" href="projects/motor-govdesi.html" aria-label="Motor Gövdesi projesini incele">
+            <img src="assets/projects/motor-govdesi/genel.webp" alt="Motor Gövdesi modelinin genel görünümü" width="1200" height="750" loading="lazy">
+          </a>
+          <div class="project-body">
+            <p class="project-type">Mekanik tasarım / Muhafaza</p>
+            <h3><a href="projects/motor-govdesi.html">Motor Gövdesi</a></h3>
+            <p>Soğutma kanatları, stator yuvası, bağlantı flanşları ve montaj ayaklarına sahip motor gövdesi.</p>
+            <div class="tags">
+              <span class="tag">SolidWorks</span>
+              <span class="tag">Katı Modelleme</span>
+              <span class="tag">Motor Gövdesi</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="projects/motor-govdesi.html" aria-label="Motor Gövdesi detaylarını gör">Detayları Gör</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a class="project-media cad-media" href="projects/viski-bardagi.html" aria-label="Viski Bardağı projesini incele">
+            <img src="assets/projects/viski-bardagi/genel.webp" alt="Viski Bardağı modelinin genel görünümü" width="1200" height="750" loading="lazy">
+          </a>
+          <div class="project-body">
+            <p class="project-type">Ürün tasarımı / Form</p>
+            <h3><a href="projects/viski-bardagi.html">Viski Bardağı</a></h3>
+            <p>Fasetli dış yüzeyi, ağız profili ve taban geometrisiyle incelenen bardak modeli.</p>
+            <div class="tags">
+              <span class="tag">SolidWorks</span>
+              <span class="tag">Ürün Formu</span>
+              <span class="tag">Yüzey Geometrisi</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="projects/viski-bardagi.html" aria-label="Viski Bardağı detaylarını gör">Detayları Gör</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="section container" id="simulasyon" aria-labelledby="simulation-title">
+      <div class="section-head"><h2 id="simulation-title">Simülasyon ve Kontrol</h2></div>
+      <article class="featured-card">
+        <a class="featured-media drone-featured-image" href="projects/drone-sim-matlab.html" aria-label="Drone Sim MATLAB uçuş testini incele">
+          <img src="assets/projects/drone-sim-matlab/ucus-kapagi.webp" alt="Simscape Multibody Explorer'da Drone Sim kare rota koşusu" loading="lazy">
+        </a>
+        <div class="featured-body">
+          <p class="project-type">MATLAB / Simulink</p>
+          <h3>Drone Sim · MATLAB Uçuş Testi</h3>
+          <p>Yan rüzgâr altında kare rota takibi ve iniş. Yatay PID ayarıyla rotadan en büyük sapma 11,04 cm’den 3,18 cm’ye indi. Sonuçları 3B uçuş kaydı, grafikler ve Simulink blok diyagramı üzerinden incele.</p>
+          <div class="tags"><span class="tag">Simscape Multibody</span><span class="tag">PID</span><span class="tag">6-DOF</span></div>
+          <div class="card-actions"><a class="btn btn-primary" href="projects/drone-sim-matlab.html">Uçuş Testini İncele</a></div>
+        </div>
+      </article>
     </section>
   </main>
 
